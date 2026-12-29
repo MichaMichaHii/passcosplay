@@ -160,4 +160,11 @@ textarea.input { min-height: 150px; resize: vertical; }
   .adm { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
   .adm img { width: 72px; height: 72px; }
 }
-@media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .two { grid-template-columns: 1fr; }
+  /* Logo, "Tin của tôi" và nút Đăng tin nằm chung một dòng */
+  .top-row { column-gap: 8px; }
+  .logo { font-size: clamp(.875rem, 4.7vw, 1.7rem); }
+  .top-link, .top-row .btn { font-size: .85rem; }
+  .top-row .btn { padding: 8px 10px; }
+}
