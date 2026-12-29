@@ -1,0 +1,9 @@
+{
+  "name": "sang-tay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang rao bán đồ cũ không cần tài khoản",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}
