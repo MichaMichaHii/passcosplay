@@ -295,7 +295,6 @@ function manage(req, action, b) {
   if (action === 'get') return ownerOf(r);
   if (action === 'delete') { removeListing(r); return { ok: true }; }
   if (action === 'sold') db.prepare('UPDATE listings SET sold = ? WHERE id = ?').run(b.sold ? 1 : 0, r.id);
-  if (action === 'renew') db.prepare('UPDATE listings SET expires_at = ? WHERE id = ?').run(Date.now() + LISTING_HOURS * HOUR, r.id);
   if (action === 'edit') {
     const old = JSON.parse(r.images);
     const data = parseListing(b);
@@ -376,7 +375,7 @@ async function api(req, url) {
     if (p.length === 1 && m === 'GET') return manage(req, 'get');
     if (p.length === 1 && m === 'DELETE') return manage(req, 'delete');
     if (p.length === 1 && m === 'PUT') return manage(req, 'edit', await readJson(req));
-    if (['sold', 'renew'].includes(p[1]) && m === 'POST') return manage(req, p[1], await readJson(req));
+    if (p[1] === 'sold' && m === 'POST') return manage(req, 'sold', await readJson(req));
   }
   if (p[0] === 'admin') {
     checkAdmin(req);
