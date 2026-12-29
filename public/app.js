@@ -89,7 +89,7 @@ async function home(params) {
     const filtered = q || name;
     return [cats, h('div', { class: 'empty' },
       h('h1', null, filtered ? 'Chưa có tin nào khớp' : 'Chưa có món nào được đăng'),
-      h('p', null, filtered ? 'Thử từ khóa ngắn hơn hoặc xem tất cả danh mục.' : 'Đăng bộ cost, wig hoặc phụ kiện đầu tiên của bạn. Chỉ cần vài tấm ảnh, giá bán và số điện thoại.'),
+      h('p', null, filtered ? 'Thử từ khóa ngắn hơn hoặc xem tất cả danh mục.' : 'Đăng bộ cost, wig hoặc phụ kiện đầu tiên của bạn. Chỉ cần vài tấm ảnh, giá bán và link facebook cá nhân.'),
       h('div', { class: 'row' }, filtered && h('a', { class: 'btn', href: '/' }, 'Xem tất cả'), h('a', { class: 'btn btn-main', href: '/dang-tin' }, 'Đăng tin')))];
   }
   const grid = h('ul', { class: 'grid' }, first.items.map(card));
