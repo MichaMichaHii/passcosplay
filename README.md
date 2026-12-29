@@ -1,4 +1,4 @@
-# Sang Tay
+# Sang Tay Cosplay
 
 Trang rao bán đồ cosplay cũ: cost, wig, phụ kiện. Ai cũng đăng được mà không cần tài khoản.
 
@@ -28,4 +28,4 @@ Trang rao bán đồ cosplay cũ: cost, wig, phụ kiện. Ai cũng đăng đư�
 
 ## Lưu ý
 
-Sang Tay chỉ là nơi đăng tin, không giữ tiền và không giao hàng. Hãy xem hàng tận nơi rồi mới trả tiền, đừng chuyển cọc cho người lạ.
+Sang Tay Cosplay chỉ là nơi đăng tin, không giữ tiền và không giao hàng. Hãy xem hàng tận nơi rồi mới trả tiền, đừng chuyển cọc cho người lạ.

@@ -1,4 +1,4 @@
-// Sang Tay - trang rao bán đồ cũ không cần tài khoản.
+// Sang Tay Cosplay - trang rao bán đồ cũ không cần tài khoản.
 // Chỉ dùng thư viện có sẵn của Node.js (từ bản 22.13), không cần npm install.
 'use strict';
 const http = require('node:http');
@@ -401,7 +401,7 @@ const money = (n) => (n ? n.toLocaleString('vi-VN') + ' đ' : 'Cho tặng');
 
 function page(req, url) {
   const base = BASE_URL || `${TRUST_PROXY ? 'https' : 'http'}://${req.headers.host || 'localhost'}`;
-  let status = 200, title = 'Sang Tay: mua bán đồ cosplay cũ, đăng tin không cần tài khoản';
+  let status = 200, title = 'Sang Tay Cosplay: mua bán đồ cosplay cũ, đăng tin không cần tài khoản';
   let desc = 'Đăng bán cost, wig, phụ kiện cosplay cũ trong vài phút, không cần tạo tài khoản. Người mua gọi điện, nhắn Zalo hoặc Messenger thẳng cho bạn.', image = '';
   const m = /^\/tin\/([a-f0-9]{10})$/.exec(url.pathname);
   if (m) {
@@ -469,7 +469,7 @@ cleanup();
 setInterval(cleanup, 600_000).unref();
 
 server.listen(PORT, () => {
-  console.log(`\nSang Tay đang chạy: http://localhost:${PORT}`);
+  console.log(`\nSang Tay Cosplay đang chạy: http://localhost:${PORT}`);
   console.log(`Trang quản trị:     http://localhost:${PORT}/admin`);
   console.log(process.env.ADMIN_PASSWORD ? 'Mật khẩu quản trị:  lấy từ biến ADMIN_PASSWORD\n' : `Mật khẩu quản trị:  ${ADMIN_PASSWORD}\n`);
 });

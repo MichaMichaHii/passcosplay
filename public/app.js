@@ -394,14 +394,14 @@ async function render(keepScroll) {
   try {
     cfg = cfg || await api('GET', 'config');
     const m = /^\/tin\/([a-f0-9]{10})$/.exec(p);
-    if (p === '/') { title = 'Sang Tay: mua bán đồ cosplay cũ, đăng tin không cần tài khoản'; view = await home(params); }
+    if (p === '/') { title = 'Sang Tay Cosplay: mua bán đồ cosplay cũ, đăng tin không cần tài khoản'; view = await home(params); }
     else if (m) view = await detail(m[1]);
-    else if (p === '/dang-tin') { title = 'Đăng tin bán đồ cosplay, Sang Tay'; view = post(); }
-    else if (p === '/quan-ly') { title = 'Tin của tôi, Sang Tay'; let c = location.hash.slice(1); try { c = decodeURIComponent(c); } catch { /* giữ nguyên */ } view = await manage(c); }
-    else if (p === '/admin') { title = 'Quản trị, Sang Tay'; view = await admin(params); }
+    else if (p === '/dang-tin') { title = 'Đăng tin bán đồ cosplay, Sang Tay Cosplay'; view = post(); }
+    else if (p === '/quan-ly') { title = 'Tin của tôi, Sang Tay Cosplay'; let c = location.hash.slice(1); try { c = decodeURIComponent(c); } catch { /* giữ nguyên */ } view = await manage(c); }
+    else if (p === '/admin') { title = 'Quản trị, Sang Tay Cosplay'; view = await admin(params); }
     else throw Object.assign(new Error('Địa chỉ này không có trên trang.'), { status: 404 });
   } catch (e) {
-    title = 'Sang Tay';
+    title = 'Sang Tay Cosplay';
     view = h('div', { class: 'empty' }, h('h1', null, e.status === 404 ? 'Không tìm thấy' : 'Chưa tải được trang'), h('p', null, e.message),
       h('div', { class: 'row' }, e.status !== 404 && h('button', { class: 'btn btn-blue', onclick: () => render() }, 'Thử lại'), h('a', { class: 'btn', href: '/' }, 'Về trang chủ')));
   }
