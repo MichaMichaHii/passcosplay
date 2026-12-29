@@ -284,14 +284,14 @@ function post() {
     show(posted(it));
   });
   form.addEventListener('input', () => { dirty = true; });
-  return h('div', { class: 'stack' }, h('div', null, h('h1', null, 'Đăng tin bán đồ cosplay'), h('p', { class: 'muted' }, 'Không cần tài khoản. Tin hiện lên trang ngay sau khi đăng.')), form);
+  return h('div', { class: 'stack' }, h('div', null, h('h1', null, 'Đăng tin bán đồ cosplay'), h('p', { class: 'muted' }, `Không cần tài khoản. Tin hiện lên trang ngay sau khi đăng và tự xóa sau ${cfg.hours} giờ nếu bạn không gia hạn.`)), form);
 }
 function posted(it) {
   const link = `${location.origin}/quan-ly#${it.code}`;
   return h('div', { class: 'form stack' },
     h('h1', null, 'Tin đã đăng. Lưu mã này lại'),
     h('p', { class: 'code' }, it.code),
-    h('p', null, 'Bạn cần mã này để sửa giá, báo đã bán hoặc xóa tin. Đừng đưa cho ai, và hãy cất kỹ vì trang không thể cấp lại mã đã mất.'),
+    h('p', null, `Tin sẽ tự xóa sau ${cfg.hours} giờ. Bạn cần mã này để gia hạn, sửa giá, báo đã bán hoặc xóa tin. Đừng đưa cho ai, và hãy cất kỹ vì trang không thể cấp lại mã đã mất.`),
     h('div', { class: 'row' },
       h('button', { class: 'btn btn-blue', onclick: () => copy(it.code, 'Đã chép mã') }, 'Chép mã'),
       h('button', { class: 'btn', onclick: () => copy(link, 'Đã chép link quản lý') }, 'Chép link quản lý')),
@@ -322,7 +322,8 @@ async function manage(code) {
 }
 function manageView(it, code, auth) {
   const act = (path, body, done) => (e) => busy(e.target, async () => { show(manageView(await api('POST', 'manage/' + path, body, auth), code, auth)); toast(done); });
-  const status = it.hidden ? 'Tin đã bị quản trị viên gỡ khỏi trang.' : it.sold ? 'Đã bán. Tin không còn trong danh sách.' : it.expired ? 'Tin đã hết hạn. Gia hạn để hiện lại.' : `Đang bán, hiện đến ngày ${date(it.expiresAt)}.`;
+  const end = new Date(it.expiresAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const status = it.hidden ? 'Tin đã bị quản trị viên gỡ khỏi trang.' : it.sold ? `Đã bán. Tin không còn trong danh sách và sẽ tự xóa lúc ${end}.` : it.expired ? 'Tin đã hết hạn và sắp bị xóa. Gia hạn ngay để giữ lại.' : `Đang bán. Tin sẽ tự xóa lúc ${end}, gia hạn trước lúc đó nếu bạn chưa bán xong.`;
   return h('div', { class: 'manage' }, h('img', { src: photo(it.images[0], true), alt: '' }),
     h('div', { class: 'stack' }, h('h1', null, it.title), h('div', { class: 'tag' }, money(it.price)), h('p', { class: 'note' }, status),
       h('div', { class: 'row' },
@@ -330,7 +331,7 @@ function manageView(it, code, auth) {
         h('button', { class: 'btn', onclick: () => show(h('div', { class: 'stack' }, h('h1', null, 'Sửa tin'), listingForm(it, 'Lưu thay đổi', async (b) => {
           show(manageView(await api('PUT', 'manage', b, auth), code, auth)); toast('Đã lưu thay đổi');
         }), h('button', { class: 'link', onclick: () => show(manageView(it, code, auth)) }, 'Quay lại, không lưu'))) }, 'Sửa tin'),
-        h('button', { class: 'btn', onclick: act('renew', {}, `Đã gia hạn thêm ${cfg.days} ngày`) }, 'Gia hạn'),
+        h('button', { class: 'btn', onclick: act('renew', {}, `Tin hiện thêm ${cfg.hours} giờ kể từ bây giờ`) }, 'Gia hạn'),
         h('button', { class: 'btn btn-danger', onclick: (e) => {
           if (!confirm('Xóa hẳn tin này? Không khôi phục lại được.')) return;
           busy(e.target, async () => { await api('DELETE', 'manage', null, auth); mine.drop(code); go('/quan-ly'); toast('Đã xóa tin'); });

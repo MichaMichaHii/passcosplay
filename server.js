@@ -12,16 +12,16 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const TRUST_PROXY = Number(process.env.TRUST_PROXY) || 0; // số lớp proxy đứng trước máy chủ
 const POSTS_PER_HOUR = Number(process.env.POSTS_PER_HOUR) || 5;
-const LISTING_DAYS = Number(process.env.LISTING_DAYS) || 60;
+const LISTING_HOURS = Number(process.env.LISTING_HOURS) || 48; // hết giờ này tin và ảnh bị xóa hẳn
 const BASE_URL = (process.env.BASE_URL || '').replace(/\/$/, '');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const PAGE_SIZE = 24;
-const MAX_IMAGES = 6;
+const MAX_IMAGES = 3;
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const MAX_BODY = 18 * 1024 * 1024;
-const DAY = 86400_000;
+const HOUR = 3600_000;
 
 const CATEGORIES = {
   'GI': 'Genshin Impact',
@@ -282,7 +282,7 @@ function createListing(req, b) {
   const now = Date.now();
   try {
     db.prepare(`INSERT INTO listings (id, code_hash, ${LISTING_COLS.join(', ')}, created_at, expires_at) VALUES (?, ?, ${LISTING_COLS.map(() => '?').join(', ')}, ?, ?)`)
-      .run(id, hashCode(code), ...LISTING_COLS.map((c) => data[c]), now, now + LISTING_DAYS * DAY);
+      .run(id, hashCode(code), ...LISTING_COLS.map((c) => data[c]), now, now + LISTING_HOURS * HOUR);
   } catch (e) { removeImages(images); throw e; }
   count();
   return { id, code };
@@ -295,7 +295,7 @@ function manage(req, action, b) {
   if (action === 'get') return ownerOf(r);
   if (action === 'delete') { removeListing(r); return { ok: true }; }
   if (action === 'sold') db.prepare('UPDATE listings SET sold = ? WHERE id = ?').run(b.sold ? 1 : 0, r.id);
-  if (action === 'renew') db.prepare('UPDATE listings SET expires_at = ? WHERE id = ?').run(Date.now() + LISTING_DAYS * DAY, r.id);
+  if (action === 'renew') db.prepare('UPDATE listings SET expires_at = ? WHERE id = ?').run(Date.now() + LISTING_HOURS * HOUR, r.id);
   if (action === 'edit') {
     const old = JSON.parse(r.images);
     const data = parseListing(b);
@@ -359,7 +359,7 @@ function adminAct(action, b) {
 async function api(req, url) {
   const p = url.pathname.slice(5).split('/');
   const m = req.method;
-  if (p[0] === 'config' && m === 'GET') return { categories: CATEGORIES, conditions: CONDITIONS, reasons: REASONS, maxImages: MAX_IMAGES, days: LISTING_DAYS };
+  if (p[0] === 'config' && m === 'GET') return { categories: CATEGORIES, conditions: CONDITIONS, reasons: REASONS, maxImages: MAX_IMAGES, hours: LISTING_HOURS };
   if (p[0] === 'listings') {
     if (p.length === 1 && m === 'GET') return searchListings(url.searchParams);
     if (p.length === 1 && m === 'POST') return createListing(req, await readJson(req));
@@ -462,12 +462,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// Mỗi ngày dọn tin đã hết hạn quá 30 ngày
+// Xóa hẳn tin hết hạn cùng ảnh, lúc khởi động và mỗi 10 phút
 function cleanup() {
-  for (const r of db.prepare('SELECT * FROM listings WHERE expires_at < ?').all(Date.now() - 30 * DAY)) removeListing(r);
+  for (const r of db.prepare('SELECT * FROM listings WHERE expires_at < ?').all(Date.now())) removeListing(r);
 }
 cleanup();
-setInterval(cleanup, DAY).unref();
+setInterval(cleanup, 600_000).unref();
 
 server.listen(PORT, () => {
   console.log(`\nSang Tay đang chạy: http://localhost:${PORT}`);

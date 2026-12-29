@@ -15,7 +15,8 @@ Trang rao bán đồ cosplay cũ: cost, wig, phụ kiện. Ai cũng đăng đư�
 
 **Người bán**
 
-- Đăng bán kèm ảnh, giá và tình trạng món đồ, hoặc cho tặng miễn phí
+- Đăng bán kèm tối đa 3 ảnh, giá và tình trạng món đồ, hoặc cho tặng miễn phí
+- Tin tự xóa sau 48 giờ, chưa bán xong thì gia hạn thêm
 - Nhận một mã riêng sau khi đăng để quản lý tin
 - Sửa tin, đánh dấu đã bán, đăng bán lại, gia hạn hoặc xóa tin
 
